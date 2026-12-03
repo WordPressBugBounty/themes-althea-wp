@@ -151,7 +151,7 @@ class SiteLeads {
     public static function printSiteLeadsRecommendationPlugins() {
         ?>
           <div class="altheatheme-siteleads-recommendation-plugins-tooltip__container">
-              <span><?php echo esc_html(__('plugins', 'althea')) ?></span>
+              <span><?php echo esc_html(__('plugins', 'althea-wp')) ?></span>
               <div class="altheatheme-siteleads-recommendation-plugins-tooltip">
                     <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g
@@ -174,19 +174,19 @@ class SiteLeads {
                         <div class="altheatheme-siteleads-recommendation-plugins-tooltip__content">
                             <div class="altheatheme-siteleads-recommendation-plugins-tooltip__item">
                                 <div class="altheatheme-siteleads-recommendation-plugins-tooltip__item__title">
-                                    <?php echo esc_html(__('Colibri Page Builder (free)', 'althea'));?>
+                                    <?php echo esc_html(__('Colibri Page Builder (free)', 'althea-wp'));?>
                                 </div>
                                 <div class="altheatheme-siteleads-recommendation-plugins-tooltip__item__description">
-                                    <?php echo esc_html(sprintf(__('Adds drag and drop functionality and many other features to the %s theme.', 'althea'),  static::get_current_theme_name()));?>
+                                    <?php echo esc_html(sprintf(__('Adds drag and drop functionality and many other features to the %s theme.', 'althea-wp'),  static::get_current_theme_name()));?>
                                 </div>
                             </div>
 
                             <div class="altheatheme-siteleads-recommendation-plugins-tooltip__item">
                                 <div class="altheatheme-siteleads-recommendation-plugins-tooltip__item__title">
-                                    <?php echo esc_html(__('SiteLeads (free)', 'althea'))?>
+                                    <?php echo esc_html(__('SiteLeads (free)', 'althea-wp'))?>
                                 </div>
                                 <div class="altheatheme-siteleads-recommendation-plugins-tooltip__item__description">
-                                    <?php echo esc_html(__('Get more leads from your site by adding popular contact channels: Whatsapp, Messenger, Phone, AI Assistant, etc.', 'althea'))?>
+                                    <?php echo esc_html(__('Get more leads from your site by adding popular contact channels: Whatsapp, Messenger, Phone, AI Assistant, etc.', 'althea-wp'))?>
                                 </div>
                             </div>
 
@@ -199,7 +199,7 @@ class SiteLeads {
         ob_start();
         esc_html_e(
             sprintf(
-                __('To enable all theme features, please Install the %s recommended', 'althea'),
+                __('To enable all theme features, please Install the %s recommended', 'althea-wp'),
                 SiteLeads::get_current_theme_name()
             )
         );
@@ -222,7 +222,7 @@ class SiteLeads {
         } else {
             $message = esc_html(__(
                 'To enable all the theme features, please install the Colibri Page Builder plugin',
-                'althea'));
+                'althea-wp'));
             return "<p>$message</p>";
         }
     }
@@ -241,7 +241,7 @@ class SiteLeads {
 
             $message = esc_html(__(
                 'This action will also install the Colibri Page Builder plugin.',
-                'althea'
+                'althea-wp'
             ));
             return "<p>$message</p>";
         }
@@ -254,7 +254,7 @@ class SiteLeads {
                 <?php
                 esc_html_e(
                     sprintf(
-                        __( 'This action will install the %s recommended', 'althea' ),
+                        __( 'This action will install the %s recommended', 'althea-wp' ),
                         SiteLeads::get_current_theme_name()
                     )
                 );
@@ -268,7 +268,7 @@ class SiteLeads {
         } else {
             $message = esc_html(__(
                 'This action will also install the Colibri Page Builder plugin.',
-                'althea'
+                'althea-wp'
             ));
             return "<p class='description large-text'>$message</p>";
         }
@@ -276,17 +276,17 @@ class SiteLeads {
 
     public static function getInstallCompanionButtonLabelWithSiteLeadsCheck() {
         if(  SiteLeads::show_install_siteleads_recommendation() ) {
-            return esc_html(__( 'Enable all theme features', 'althea' ));
+            return esc_html(__( 'Enable all theme features', 'althea-wp' ));
         } else {
-            return esc_html(__( 'Install Colibri Page Builder', 'althea' ));
+            return esc_html(__( 'Install Colibri Page Builder', 'althea-wp' ));
         }
     }
 
     public static function getActivateCompanionButtonLabelWithSiteLeadsCheck() {
         if(  SiteLeads::show_install_siteleads_recommendation() ) {
-            return esc_html(__( 'Enable all theme features', 'althea' ));
+            return esc_html(__( 'Enable all theme features', 'althea-wp' ));
         } else {
-            return esc_html(__( 'Activate Colibri Page Builder', 'althea' ));
+            return esc_html(__( 'Activate Colibri Page Builder', 'althea-wp' ));
         }
     }
     public function print_call_icon_no_site_leads() {
@@ -331,24 +331,24 @@ class SiteLeads {
     public function ajax_siteleads_plugin_toggle_enabled() {
         check_ajax_referer( Theme::prefix( 'siteleads_nonce' ) );
         if ( ! current_user_can( 'edit_theme_options' ) ) {
-            wp_send_json_error( __( 'Not allowed', 'althea' ), 400 );
+            wp_send_json_error( __( 'Not allowed', 'althea-wp' ), 400 );
         }
         if ( ! $this->get_site_leads_plugin_is_active() ) {
-            wp_send_json_error( __( 'Required plugin is missing', 'althea' ), 400 );
+            wp_send_json_error( __( 'Required plugin is missing', 'althea-wp' ), 400 );
         }
         if ( ! class_exists( '\SiteLeads\Features\Widgets\FCWidgetsManager' ) ||
             ! method_exists( '\SiteLeads\Features\Widgets\FCWidgetsManager', 'toggleWidgetEnabled' ) ||
             ! method_exists( '\SiteLeads\Features\Widgets\FCWidgetsManager', 'getWidgetListOptions' )
         ) {
-            wp_send_json_error(__('Required class or functions are missing', 'althea'), 400);
+            wp_send_json_error(__('Required class or functions are missing', 'althea-wp'), 400);
         }
 
 
         if ( ! isset( $_POST['enabled'] ) ) {
-            wp_send_json_error( __( 'Missing required parameter: enabled', 'althea' ), 400 );
+            wp_send_json_error( __( 'Missing required parameter: enabled', 'althea-wp' ), 400 );
         }
         if ( ! isset( $_POST['widget_id'] ) ) {
-            wp_send_json_error( __( 'Missing required parameter: widget_id', 'althea' ), 400 );
+            wp_send_json_error( __( 'Missing required parameter: widget_id', 'althea-wp' ), 400 );
         }
         // Sanitize the input
         $raw_enabled = sanitize_text_field( $_POST['enabled'] );
@@ -372,7 +372,7 @@ class SiteLeads {
             }
 
             if(empty( $widget_id ) || !is_string($widget_id)) {
-                wp_send_json_error( __( 'Missing widget id', 'althea' ), 400 );
+                wp_send_json_error( __( 'Missing widget id', 'althea-wp' ), 400 );
             }
 
 
@@ -385,11 +385,11 @@ class SiteLeads {
     public function ajax_siteleads_plugin_init_setup() {
         check_ajax_referer( Theme::prefix( 'siteleads_nonce' ) );
         if ( ! current_user_can( 'edit_theme_options' ) ) {
-            wp_send_json_error( __( 'Not allowed', 'althea' ), 400 );
+            wp_send_json_error( __( 'Not allowed', 'althea-wp' ), 400 );
         }
 
         if ( ! $this->get_site_leads_plugin_is_active() ) {
-            wp_send_json_error( __( 'Required plugin is missing', 'althea' ), 400 );
+            wp_send_json_error( __( 'Required plugin is missing', 'althea-wp' ), 400 );
         }
 
         //in case of failures only try init once
@@ -404,7 +404,7 @@ class SiteLeads {
             ! method_exists( '\SiteLeads\Features\Widgets\FCWidgetsManager', 'createDefaultWidgetWithOnlyPhoneChannel' ) ||
             ! method_exists( '\SiteLeads\Features\Widgets\FCWidgetsManager', 'createDefaultWidgetWithPhoneWhatsappAndEmail' )
         ) {
-            wp_send_json_error(__('Required class or functions are missing', 'althea'), 400);
+            wp_send_json_error(__('Required class or functions are missing', 'althea-wp'), 400);
         }
         $phone_nr = isset( $_POST['phone'] ) ? sanitize_text_field( $_POST['phone'] ) : '';
 
@@ -473,7 +473,7 @@ class SiteLeads {
                 $wp_customize,
                 Theme::prefix( 'contact_settings' ),
                 array(
-                    'title'    => __( 'Contact Settings', 'althea' ),
+                    'title'    => __( 'Contact Settings', 'althea-wp' ),
                     'priority' => 9999,
                 )
             )
@@ -522,7 +522,7 @@ class SiteLeads {
         $wp_customize->add_control(
             Theme::prefix( 'siteleads_number' ),
             array(
-                'label'       => __( 'Phοne Number', 'althea' ),
+                'label'       => __( 'Phοne Number', 'althea-wp' ),
                 'section'     => Theme::prefix( 'contact_settings' ),
                 'type'        => 'text',
                 'priority'    => 10,
@@ -544,7 +544,7 @@ class SiteLeads {
         $wp_customize->add_control(
             Theme::prefix( 'show_contact_phone' ),
             array(
-                'label'    => __( 'Show Contact Widget', 'althea' ),
+                'label'    => __( 'Show Contact Widget', 'althea-wp' ),
                 'section'  => Theme::prefix( 'contact_settings' ),
                 'type'     => 'checkbox',
                 'priority' => 9,
@@ -674,31 +674,31 @@ class SiteLeads {
 
     public function get_js_text_translations() {
         return array(
-            'notice_title_not_installed'             => __( 'For more contact channels & settings, please install the', 'althea' ),
-            'notice_title_installed'             => __( 'For more contact channels & settings, please activate the', 'althea' ),
-            'notice_title_active'             => __( 'Contact channels & settings can be found inside the', 'althea' ),
+            'notice_title_not_installed'             => __( 'For more contact channels & settings, please install the', 'althea-wp' ),
+            'notice_title_installed'             => __( 'For more contact channels & settings, please activate the', 'althea-wp' ),
+            'notice_title_active'             => __( 'Contact channels & settings can be found inside the', 'althea-wp' ),
 
-            'plugin_text'                      => __( 'plugin', 'althea' ),
-
-
-
-            'notice_description_1'             => __( 'SiteLeads adds popular contact channels to your site:', 'althea' ),
-            'notice_description_2'             => __( 'Whatsapp, Messenger, Phone, Email, AI Assistant, etc.', 'althea' ),
-            'notice_description_3'             => __( 'Visitors can easily reach you and you never miss a lead.', 'althea' ),
-
-            'info_notice_installing'            => __('Installing SiteLeads', 'althea'),
-            'info_notice_activating'            => __('Activating SiteLeads', 'althea'),
-            'info_notice_init'                  => __('Preparing SiteLeads', 'althea'),
+            'plugin_text'                      => __( 'plugin', 'althea-wp' ),
 
 
-            'install_button_text_active_plugin'     => __( 'Manage Contact Widget', 'althea' ),
-            'install_button_text_installed_plugin'  => __( 'Activate SiteLeads', 'althea' ),
-            'install_button_not_installed_plugin'   => __( 'Install SiteLeads', 'althea' ),
 
-            'error_could_not_init_plugin_data'      => __( 'Could not initialise the SiteLeads plugin data', 'althea' ),
-            'error_could_not_install_plugin'        => __( 'Could not install the SiteLeads plugin', 'althea' ),
-            'error_could_not_activate_plugin'       => __( 'Could not activate the SiteLeads plugin', 'althea' ),
-            'error_could_not_toggle_plugin_enabled' => __( 'Could not toggle Siteleads plugin status', 'althea' )
+            'notice_description_1'             => __( 'SiteLeads adds popular contact channels to your site:', 'althea-wp' ),
+            'notice_description_2'             => __( 'Whatsapp, Messenger, Phone, Email, AI Assistant, etc.', 'althea-wp' ),
+            'notice_description_3'             => __( 'Visitors can easily reach you and you never miss a lead.', 'althea-wp' ),
+
+            'info_notice_installing'            => __('Installing SiteLeads', 'althea-wp'),
+            'info_notice_activating'            => __('Activating SiteLeads', 'althea-wp'),
+            'info_notice_init'                  => __('Preparing SiteLeads', 'althea-wp'),
+
+
+            'install_button_text_active_plugin'     => __( 'Manage Contact Widget', 'althea-wp' ),
+            'install_button_text_installed_plugin'  => __( 'Activate SiteLeads', 'althea-wp' ),
+            'install_button_not_installed_plugin'   => __( 'Install SiteLeads', 'althea-wp' ),
+
+            'error_could_not_init_plugin_data'      => __( 'Could not initialise the SiteLeads plugin data', 'althea-wp' ),
+            'error_could_not_install_plugin'        => __( 'Could not install the SiteLeads plugin', 'althea-wp' ),
+            'error_could_not_activate_plugin'       => __( 'Could not activate the SiteLeads plugin', 'althea-wp' ),
+            'error_could_not_toggle_plugin_enabled' => __( 'Could not toggle Siteleads plugin status', 'althea-wp' )
         );
     }
 
